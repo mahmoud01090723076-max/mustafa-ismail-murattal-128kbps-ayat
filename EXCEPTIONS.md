@@ -51,3 +51,7 @@ the re-encode loss compensated:
 ## 061 As-Saff (2026-12-04)
 - re-cut from radio part 38 (ref 11084002); span 1433.31-1770.81 s; gain +3.97 dB -> -19.07 LUFS, TP -1.66
 - live total 331.83 s vs new 338.30 s; live 061001 was truncated (5.0 s for a 9-word ayah)
+
+## 062 Al-Jumu'ah (2026-12-04)
+- re-cut from radio part 38 (ref 11084002); span 1772.0-2025.0 s; gain +2.9 dB -> -18.95 LUFS, TP -1.61
+- boundaries from word-timestamp alignment, 11/11 ayat matched; basmala file from the pause before the basmala
