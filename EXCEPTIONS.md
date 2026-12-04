@@ -29,35 +29,14 @@
 - one span gain, capped by the peak ceiling: +0.5 dB -> -21.9 LUFS (128k) / -22.3 (64k), TP -1.2 / -1.3
 - SHORT LANDING: at -19.0 LUFS the decoded peak reaches +1.3 dBFS on this material, so the gain was capped 2.9 dB below target. Open: accept, or re-cut with a gentle true-peak limiter.
 
-## Surahs 081-088 (2026-12-04)
+## 064 At-Taghabun (closed 2026-12-04)
+- peak-bound headroom on the part-38 span: 2.9 dB. Full gain to -19.0 would decode at +1.3 dBFS, so the gain was capped and the surah ships at -21.9 (128k) / -22.3 (64k), TP -1.2 / -1.3. This is the honest result, not a mistake.
+- neighbours from the same part: 061 -19.07, 062 -18.95, 063 -19.1. The 2.8 LU dip into 064 is real and accepted; do not raise 064 and do not lower 061-063 to close it.
 
-### Root cause: one fixed offset applied where the master level steps
-The live 081-088 files carried about -6.9 dB where per-span gains of -1.9 to -3.4 dB were
-needed. Same masters, measured: 087 master -16.6 LUFS vs live -23.5; 084 master -16.5 vs
-live -23.4. The r1 master steps between surahs (-15.2 to -16.6 LUFS over 081-088), so a
-single fixed offset cannot land every surah at -19.0. Fixed by re-cutting each surah from
-its own r1 region with its own gain, no limiter.
-
-### Per surah (files, master LUFS, gain dB, after LUFS, TP dBTP)
-- 081 At-Takwir: 30, -16.4, -2.2, -19.0, -6.0
-- 082 Al-Infitar: 20, -16.0, -2.6, -19.0, -6.8
-- 083 Al-Mutaffifin: 37, -16.6, -1.9, -19.0, -5.7
-- 084 Al-Inshiqaq: 26, -16.5, -2.0, -19.0, -5.0
-- 085 Al-Buruj: 23, -16.4, -2.2, -19.0, -5.7
-- 086 At-Tariq: 18, -15.2, -3.4, -19.0, -7.0
-- 087 Al-A'la: 20, -16.6, -2.0, -19.0, -5.9
-- 088 Al-Ghashiyah: 27, -16.1, -2.5, -19.0, -5.4
-
-### Endpoint trims (tail ceiling 2.0 s, trimmed only when over)
-- 081 2.81 -> 2.00; 082 2.90 -> 2.00; 083 2.78 -> 2.00; 084 2.72 -> 2.00; 085 3.09 -> 2.00;
-  086 2.95 -> 2.00; 087 2.97 -> 2.00. 088 none. No lead exceeded 1.5 s.
-
-### Boundaries and word check
-Cut on the pause nearest the next ayah's first word, cross-checked against the old file end.
-083004/005: cut at 32.81 s, the pause before "li-yawmin 'azim"; the old file ended 1.1 s
-earlier. Word check clean on all 201 files (fuzzy first and last word plus count); the only
-flags were ASR mishears that also appear in the live files.
-
-### Speech seconds
-Repo total vs r1 master: -0.9% to 0.0%, matching the logged tail trims surah by surah
-(088 has no trim and matches exactly). No audio is missing from the cut.
+## 065 At-Talaq (2026-12-04)
+- straddles two parts: basmala + ayat 1-3 from part 38 (span 2699.18-2831.63), ayat 4-12 from part 39 (ref 11083997, span 8.77-231.99)
+- two span gains, +0.70 dB (part 38) and +1.32 dB (part 39), both chosen to land the same level so there is no step at 065:4
+- 13 files; -21.4 LUFS (128k) / -21.9 (64k), TP -1.1 / -1.2
+- both spans are peak-bound, same encoder overshoot as 064; the level sits ~2.4 LU under -19.0 as the honest result
+- part 39 does NOT open on Talaq 3: it opens with isti'adha and basmala, then Talaq 4. Talaq 3 is at the end of part 38 (2824-2831 s) before صدق الله العظيم. Count is continuous across the join, no gap and no repeat.
+- tooling: the misrquran HLS API answers curl but returns 403 to python urllib. Use curl for the API call.
