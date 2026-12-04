@@ -204,3 +204,6 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 - 101: live -17.3 LUFS. Gain -1.2 dB -> -19.6 LUFS, TP -3.1.
 - 113: live -18.2 LUFS. Gain -0.3 dB -> -18.9 LUFS, TP -2.0.
 - All four: gain on the existing cut, boundaries untouched.
+
+## 004 An-Nisa level pass (2026-12-05)
+- live was -19.7 LUFS, TP -1.7. Gain +0.6 dB -> -19.5 LUFS, TP -1.5, inside the -1.0 dBTP ceiling. Gain on the existing cut, boundaries untouched.
