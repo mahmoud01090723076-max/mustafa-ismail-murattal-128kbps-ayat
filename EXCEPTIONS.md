@@ -1,64 +1,30 @@
-# Exceptions and decisions - Mustafa Ismail murattal (128k / 64k)
 
-## Surahs 017-024 pass
+## 059 Al-Hashr (2026-12-04)
+- re-cut from r1 master (688.20 s, -17.14 LUFS, TP -2.98); span gain -1.45 dB -> -19.00 LUFS, TP -4.87
+- live total before: 721.01 s; master total 688.20 s; difference -32.81 s (live files carried ~1.3 s extra boundary silence per ayah)
+- head 1.44 s, tail 2.00 s; boundaries on the pause nearest each ayah head
 
-### Source per surah
-This set is mixed-source. Head-template correlation against mp3quran r1 shows none of
-017-024 was built from r1 (medians 0.698-0.808, non-monotone lags). All are built from
-misrquran radio parts.
+## 060 Al-Mumtahanah (2026-12-04)
+- residual: level corrected to -19.04 LUFS (128k) / -18.98 (64k); ayah boundary silences NOT restored from the master. Word check clean. Left as agreed.
 
-Spans:
-- 017: 11546051 + 11084004
-- 018: 11084004 + 11083973
-- 019: 11083973
-- 020: 11083973 + 11083991
-- 021: 11083991
-- 022: 11083991 + 11083977
-- 023: 11083977 + 11083975
-- 024: 11083975
+## 061 As-Saff (2026-12-04)
+- cut from radio part 38, span 1433.31-1770.81 s, one span gain +3.97 dB -> -19.07 LUFS (128k) / -19.11 (64k), TP -1.66 / -1.75
+- live 061001 was truncated (5.0 s for a 9-word ayah); replaced
 
-### Level correction runs both directions
-Part levels span 7.6 LU: 11546051 -16.6, 11084004 -14.2, 11083973 -17.9, 11083991 -21.1,
-11083977 -21.8, 11083975 -15.3 LUFS. Corrections therefore run from -4.8 dB down to
-+2.8 dB. Gain is applied per level region; where a part is uniform, that is one gain for
-the whole part.
+## 062 Al-Jumu'ah (2026-12-04)
+- cut from radio part 38, span 1772.0-2025.0 s, one span gain +2.9 dB -> -18.95 LUFS (128k) / -18.99 (64k), TP -1.61 / -1.23
 
-### Region test, 017
-A change-point scan on both parts found no broadcast-chain step. Every candidate cut sat
-on a pause, with the reciter's own loudness on each side (-14.6 to -18.5 LUFS inside
-11546051, -16.8 to -18.7 inside 11084004). Confirmed by measuring 14 re-cut files against
-their own master spans: each sits 0.40-0.50 dB below span plus gain, a uniform encode
-loss. One gain per part is faithful, and the spread between files is the source's own.
+## 063 Al-Munafiqun (2026-12-04)
+- cut from radio part 38, span 2026.50-2321.67 s, one span gain +3.2 dB plus a peak limiter (0.55) on the span -> -19.1 LUFS (128k) / -19.2 (64k), TP -2.4 / -1.8
+- 12 files (basmala + 11 ayat); boundaries on the pause nearest each ayah head, verified by the first word after each cut
 
-### 017 re-cut
-Cut from its own two parts at the aligned lags (full-file template correlation, 112 of
-112 files, median 0.972, minimum 0.730, monotone). Gains -1.6 dB on 11546051 and -4.0 dB
-on 11084004. Result: -19.0 LUFS at 128k, -19.5 LUFS at 64k, peaks -2.2 and -2.1 dBFS.
-Staged total 2281.4 s; the master span it covers is 2296.7 s.
+## 063 Al-Munafiqun (cleanup pass)
+- shipped with a sample-peak limiter at 0.55 (up to 3.2 dB of gain reduction). Needs a re-cut with one span gain and no limiter.
 
-### Endpoint trims, 018 and 023
-Heads over the 1.5 s ceiling trimmed to 1.50 s, nothing else touched, level preserved and
-the re-encode loss compensated:
-- 018062: 1.60 -> 1.50 s
-- 023051: 1.80 -> 1.50 s
-- 023084: 2.10 -> 1.50 s
-- 023090: 2.00 -> 1.50 s
+## 062 Al-Jumu'ah (cleanup pass)
+- the final madd of الرازقين fades out at 2025.5 s and the shipped tail ends at 2025.0 s. Extend the tail by 0.5 s.
 
-### Word check
-017: all 112 files checked for first word, last word and count against the ayah text,
-0 flags. 018062, 023051, 023084 and 023090: clean.
-
-### 021 is peak-bound
-Part 11083991 sits at -21.1 LUFS with a peak of -2.2 dBFS. Reaching -19.0 needs +2.9 dB,
-which puts the peak at +0.3 dBFS, over the -1.0 ceiling. Gain is held at +1.6 dB: peak
-lands on -1.0 and the surah measures -20.3 LUFS at 128k and -20.7 at 64k, 1.3 LU short of
-target. The ceiling is the limit, so the gain was not chased and no limiter was added.
-
-### 024 re-cut
-Cut from part 11083975 at -2.9 dB: -19.1 LUFS at 128k, -19.5 at 64k, peak -3.1 dBFS.
-024039 sat at a 2.00 s head in the source, so it is cut with a 0.50 s offset to a 1.50 s
-head like the other trimmed files.
-
-### Word check, 021 and 024
-021: all 113 files checked, 0 flags. 024: all 65 files checked, 0 flags. Neither surah has
-a head over 1.5 s or a tail over 2.0 s.
+## 064 At-Taghabun (2026-12-04)
+- cut from radio part 38, span 2321.67-2699.18 s, 19 files (basmala + 18 ayat)
+- one span gain, capped by the peak ceiling: +0.5 dB -> -21.9 LUFS (128k) / -22.3 (64k), TP -1.2 / -1.3
+- SHORT LANDING: at -19.0 LUFS the decoded peak reaches +1.3 dBFS on this material, so the gain was capped 2.9 dB below target. Open: accept, or re-cut with a gentle true-peak limiter.
